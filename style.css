@@ -1,0 +1,878 @@
+body {
+    margin: 0;
+    background: black;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* CORAZÓN INICIAL */
+#loading-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#heart {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.letter {
+    position: absolute;
+    color: #ff69b4;
+    font-size: 10px;
+    text-shadow: 0 0 6px #ff69b4;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* RAZONES */
+.hidden {
+    display: none;
+}
+
+#reasons-screen {
+    padding: 20px;
+}
+
+/* ESTRELLAS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    opacity: 0.9;
+    animation: twinkle infinite alternate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* BLOQUES */
+.block {
+    margin-bottom: 60px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.col {
+    width: 45%;
+}
+
+/* ITEMS CON ANIMACIÓN */
+.item {
+    margin: 6px 0;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    font-size: 13px;
+
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    overflow-y: auto;
+
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    filter: blur(6px);
+    transition: all 0.6s ease;
+}
+
+.item.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* IMÁGENES */
+.block img {
+    display: block;
+    margin: 20px auto;
+    width: 100px;
+
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    filter: blur(6px);
+
+    transition: all 0.8s ease;
+}
+
+.block img.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .col {
+        width: 90%;
+    }
+}
+
+#finalSection {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    margin-top: 150px;
+    width: 100%;
+    position: relative;
+}
+
+#finalSection.show {
+    display: flex;
+}
+
+/* CORAZÓN */
+#finalHeart {
+    width: 260px;
+    height: 260px;
+    display: block;
+    filter:
+drop-shadow(0 0 8px #9b0384)
+drop-shadow(0 0 18px #b10385)
+drop-shadow(0 0 28px #cf0acc);
+
+animation: glowPulse 2s infinite alternate;
+}
+
+/* TRAZO */
+#heartPath {
+    fill: none;
+    stroke: #9b0384;
+    stroke-width: 8;
+    stroke-dasharray: 1500;
+    stroke-dashoffset: 1500;
+    transition: stroke-dashoffset 2s ease;
+    text-shadow: 0 0 10px #b10385;
+}
+
+
+#initials {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+#initials.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+#initials span {
+    color: #cf0acc;
+    font-size: 26px;
+    text-shadow: 0 0 10px #70036a69;
+    text-shadow:
+0 0 8px #9b0384,
+0 0 16px #b10385,
+0 0 26px #cf0acc;
+
+animation: textGlow 2s infinite alternate;
+}
+
+.left { transform: translateX(-3px); }
+.right { transform: translateX(3px); }
+
+/* LATIDO */
+.pulse {
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+#finalHeart.pulse {
+    animation: heartbeatSVG 1s infinite;
+}
+
+@keyframes heartbeatSVG {
+    0% { transform: translateX(-10px) scale(1); }
+    50% { transform: translateX(-10px) scale(1.15); }
+    100% { transform: translateX(-10px) scale(1); }
+}
+
+/* TEXTO FINAL */
+#finalText {
+    max-width: 750px;
+    text-align: left;
+    font-size: 26px;
+    color: #5636a7;
+
+    opacity: 0;
+    transition: 1s;
+}
+
+#finalText.show {
+    opacity: 1;
+}
+
+/* FIX SVG CORTES */
+svg {
+    overflow: visible;
+}
+
+#finalSection {
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* 👈 esto es clave */
+
+    margin-top: 120px;
+    width: 100%;
+
+    position: relative;
+}
+
+#finalSection.show {
+    display: flex;
+}
+
+/* ASEGURA QUE EL CORAZÓN QUEDE CENTRADO */
+#finalHeart {
+    width: 240px;
+    height: 240px;
+
+    display: block;
+    margin: auto;
+     transform: translateX(-10px); 
+}
+
+/* CONTENEDOR DEL CORAZÓN */
+#heartContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CENTRAR LETRAS DENTRO DEL CORAZÓN */
+#initials {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+#initials.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* TODAS LAS LETRAS */
+#initials span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    font-size: 34px;
+    color: #a800c6;
+}
+
+
+
+/* A */
+#initials .left {
+    transform: translate(-50%, -50%) translateX(-30px);
+}
+
+#initials .center {
+    transform: translate(-50%, -50%) translateX(0px);
+}
+
+/* C */
+#initials .right {
+    transform: translate(-50%, -50%) translateX(30px);
+}
+
+/* TEXTO ABAJO DEL CORAZÓN */
+#finalText {
+    margin-top: 50px;
+    text-align: center;
+
+    opacity: 0;
+    transition: 1s;
+}
+#title {
+    text-align: center;
+    font-size: 32px;
+    color: #58f081;
+    margin: 40px 0 20px;
+    text-shadow: 0 0 10px #066019;
+
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    filter: blur(6px);
+    transition: all 0.6s ease;
+}
+
+#title.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+/* AJUSTES PARA CELULAR */
+@media (max-width: 600px) {
+
+    /* TÍTULO */
+    #title {
+        font-size: 24px;
+        margin: 30px 10px;
+    }
+
+    /* RAZONES */
+    .row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .col {
+        width: 95%;
+    }
+
+    .item {
+        font-size: 14px;
+        height: auto;
+        padding: 12px;
+    }
+
+    /* CORAZÓN FINAL */
+    #finalHeart {
+        width: 180px;
+        height: 180px;
+    }
+
+    /* LETRAS DENTRO */
+    #initials span {
+        font-size: 28px;
+    }
+
+    #initials {
+        gap: 12px;
+    }
+
+    /* TEXTO FINAL */
+    #finalText {
+        font-size: 20px;
+        padding: 0 15px;
+    }
+}
+/* CANCIONES */
+/* CANCIONES */
+#songsSection {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 90px;
+
+    margin-top: 10px;
+
+    flex-wrap: nowrap; /* 👈 IMPORTANTE */
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition: 1s ease;
+
+    width: 100%;
+}
+
+#songsSection.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TARJETAS */
+/* TARJETAS */
+.songCard {
+
+    width: 250px;
+
+    text-align: center;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+}
+
+/* IMAGEN CUADRADA */
+.songCard img {
+
+    width: 100%;
+
+    aspect-ratio: 1/1;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 15px rgba(255,105,180,0.4);
+}
+
+/* TITULO */
+.songCard h3 {
+
+    margin-top: 10px;
+
+    color: #4450d6;
+
+    font-size: 16px;
+
+    min-height: 80px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* TEXTO */
+.songCard p {
+
+    font-size: 13px;
+
+    opacity: 0.8;
+
+    min-height: 230px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+@media (max-width: 600px) {
+    #songsSection {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .songCard {
+        width: 70%;
+    }
+}
+#songsTitle {
+    text-align: center;
+    color: #1f1198;
+    font-size: 40px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+font: italic;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+    text-shadow: 0 0 10px #14085e;
+}
+
+#songsTitle.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+@keyframes glowPulse {
+
+    from {
+        filter:
+        drop-shadow(0 0 5px #9b0384)
+        drop-shadow(0 0 12px #b10385)
+        drop-shadow(0 0 20px #cf0acc);
+    }
+
+    to {
+        filter:
+        drop-shadow(0 0 12px #9b0384)
+        drop-shadow(0 0 25px #b10385)
+        drop-shadow(0 0 40px #cf0acc);
+    }
+}
+
+@keyframes textGlow {
+
+    from {
+        text-shadow:
+        0 0 6px #9b0384,
+        0 0 12px #b10385,
+        0 0 18px #cf0acc;
+    }
+
+    to {
+        text-shadow:
+        0 0 10px #9b0384,
+        0 0 22px #b10385,
+        0 0 35px #cf0acc;
+    }
+}
+/* BOTÓN SIGNIFICADO */
+.meaningBtn {
+    margin-top: 12px;
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: rgba(155, 3, 132, 0.2);
+    color: #cf0acc;
+
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.meaningBtn:hover {
+    transform: scale(1.05);
+
+    background: rgba(155, 3, 132, 0.4);
+
+    box-shadow: 0 0 12px #b10385;
+}
+
+/* POPUP */
+#meaningPopup {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transition: 0.3s ease;
+}
+
+/* CUANDO SE ABRE */
+#meaningPopup.show {
+
+    width: auto;
+    height: auto;
+
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* CAJITA */
+#popupBox {
+
+    width: 650px;
+    max-width: 85vw;
+
+    max-height: 70vh;
+    overflow-y: auto;
+
+    background: #111;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    box-shadow:
+    0 0 20px #9b0384,
+    0 0 45px #cf0acc;
+
+    position: relative;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transform: scale(0.8);
+
+    transition: 0.3s ease;
+}
+
+#meaningPopup.show #popupBox {
+
+    transform: scale(1);
+}
+
+/* TEXTO */
+#popupContent {
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: #e4d8ff;
+
+    text-align: left;
+}
+
+/* X */
+#closePopup {
+
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    font-size: 28px;
+
+    color: #cf0acc;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#closePopup:hover {
+
+    transform: scale(1.15);
+
+    text-shadow:
+    0 0 10px #cf0acc,
+    0 0 20px #cf0acc;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+
+    #popupBox {
+
+        width: 90vw;
+        padding: 22px;
+    }
+
+    #popupContent {
+
+        font-size: 15px;
+    }
+}
+.beforeSongs {
+
+    width: 220px;
+
+    display: block;
+
+    margin: 60px auto 20px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px rgba(255,105,180,0.4);
+}
+.extraSideImage {
+
+    width: 100px;
+
+    margin-left: 15px;
+
+    border-radius: 15px;
+}
+.duoImages {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 20px auto;
+}
+
+.duoImages img {
+
+    width: 100px;
+
+    display: block;
+}
+/* PLAYER */
+.musicPlayer {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* PLAY BUTTON */
+.playBtn {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: rgba(155, 3, 132, 0.25);
+
+    color: #cf0acc;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.playBtn:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+    0 0 10px #b10385,
+    0 0 20px #cf0acc;
+}
+
+/* BARRA */
+.progressBar {
+
+    flex: 1;
+
+    height: 8px;
+
+    background: rgba(255,255,255,0.1);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+/* PROGRESO */
+.progress {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #9b0384,
+        #cf0acc
+    );
+
+    transition: width 0.1s linear;
+}
+
+/* ECUALIZADOR */
+.equalizer {
+
+    display: flex;
+    align-items: end;
+    gap: 3px;
+
+    height: 22px;
+}
+
+/* BARRITAS */
+.equalizer span {
+
+    width: 4px;
+
+    background: #cf0acc;
+
+    border-radius: 10px;
+
+    animation: equalizerAnim 0.7s infinite alternate;
+
+    height: 8px;
+
+    opacity: 0.4;
+}
+
+/* DIFERENTES ALTURAS */
+.equalizer span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.equalizer span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.equalizer span:nth-child(4) {
+    animation-delay: 0.1s;
+}
+
+/* ANIMACIÓN */
+@keyframes equalizerAnim {
+
+    from {
+        height: 6px;
+    }
+
+    to {
+        height: 22px;
+    }
+}
+
+/* PAUSADO */
+.equalizer.paused span {
+
+    animation: none;
+
+    height: 8px;
+
+    opacity: 0.3;
+}
